@@ -1,0 +1,19 @@
+# Builds the WordPress image (theme + plugin baked in) from the app repo's
+# content and pushes it to Artifact Registry. The Dockerfile is generated here
+# so the application repo stays free of any infra/build files.
+# Invoked as: gcloud builds submit <app_dir> --config cloudbuild.yaml \
+#   --substitutions _IMAGE=<image>
+steps:
+  - name: 'bash'
+    args:
+      - '-c'
+      - |
+        cat > Dockerfile <<'DOCKER'
+        FROM wordpress:6.8-php8.3-apache
+        COPY wp-content/themes/todayrich /usr/src/wordpress/wp-content/themes/todayrich
+        COPY wp-content/plugins/todayrich-membership /usr/src/wordpress/wp-content/plugins/todayrich-membership
+        DOCKER
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', '$_IMAGE', '.']
+images:
+  - '$_IMAGE'

@@ -1,0 +1,10 @@
+# Terraform local state, secrets, provider cache, build artifacts
+# Saved plan files can embed sensitive variable values in plaintext.
+*tfplan*
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
+**/.build/
+crash.log

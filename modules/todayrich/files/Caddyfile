@@ -1,0 +1,10 @@
+# Caddy obtains and renews a Let's Encrypt cert for SITE_DOMAIN automatically
+# once its DNS A record points at this VM. SITE_DOMAIN and ACME_EMAIL are passed
+# as environment variables by docker-compose.prod.yml.
+{
+	email {$ACME_EMAIL}
+}
+
+{$SITE_DOMAIN} {
+	reverse_proxy wordpress:80
+}

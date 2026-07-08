@@ -1,0 +1,6 @@
+# Keep the Cloud Build upload (app repo context) small.
+.git/
+.gitignore
+*.md
+.env
+.env.example
