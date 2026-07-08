@@ -396,7 +396,7 @@ resource "google_cloudbuild_trigger" "deploy" {
       args = [
         "-c",
         <<-EOT
-        gcloud compute ssh ${google_compute_instance.vm.name} --zone=${var.zone} --project=${var.project_id} --tunnel-through-iap --quiet --command="echo ${base64encode(local.deploy_script)} | base64 --decode | sudo bash"
+        gcloud compute ssh ${google_compute_instance.vm.name} --zone=${var.zone} --project=${var.project_id} --tunnel-through-iap --quiet --command="echo ${base64encode(local.deploy_script)} | base64 --decode | sudo tee /tmp/tr_deploy.sh >/dev/null && sudo bash /tmp/tr_deploy.sh; rc=\$?; sudo rm -f /tmp/tr_deploy.sh; exit \$rc"
         EOT
       ]
     }
